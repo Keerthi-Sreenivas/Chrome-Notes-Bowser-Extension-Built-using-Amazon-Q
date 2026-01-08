@@ -54,9 +54,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 timestamp: new Date().getTime()
             });
             
-            // Keep only the last 5 notes
-            if (history.length > 5) {
-                history = history.slice(0, 5);
+            // Keep only the last 10 notes
+            if (history.length > 10) {
+                history = history.slice(0, 10);
             }
             
             // Save updated history
