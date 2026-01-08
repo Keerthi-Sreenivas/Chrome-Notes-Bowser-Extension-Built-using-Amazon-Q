@@ -2,16 +2,26 @@
 <html>
 <head>
     <title>Local Notes Saver</title>
+    <meta charset="UTF-8">
     <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <h2>Save Your Notes</h2>
-        <textarea id="noteInput" placeholder="Enter your note here..."></textarea>
-        <button id="saveButton">Save</button>
+        <div class="header">
+            <h2>📝 Save Your Notes</h2>
+            <p class="subtitle">Quick notes with automatic timestamps</p>
+        </div>
+        
+        <div class="input-section">
+            <textarea id="noteInput" placeholder="Enter your note here..." rows="4"></textarea>
+            <button id="saveButton">
+                <span class="button-icon">💾</span>
+                <span class="button-text">Save Note</span>
+            </button>
+        </div>
         
         <div class="history-section">
-            <h3>Recent Notes</h3>
+            <h3>📌 Recent Notes</h3>
             <div id="noteHistory" class="note-history">
                 <p class="no-history">No recent notes</p>
             </div>

@@ -1,66 +1,223 @@
+/* Modern CSS Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1a1a1a;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0;
+    margin: 0;
+}
+
+/* Main Container */
 .container {
-    width: 300px;
-    padding: 15px;
+    width: 380px;
+    min-height: 500px;
+    background: #ffffff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Section */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 24px 20px 20px;
+    text-align: center;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    margin-bottom: 20px;
 }
 
 h2 {
-    color: #2e7d32;
-    margin-bottom: 15px;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
 }
 
-h3 {
-    color: #2e7d32;
-    margin-top: 20px;
-    margin-bottom: 10px;
-    font-size: 16px;
+.subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0;
+}
+
+/* Input Section */
+.input-section {
+    padding: 0 20px;
+    margin-bottom: 24px;
 }
 
 textarea {
     width: 100%;
-    height: 100px;
-    margin-bottom: 10px;
-    padding: 8px;
+    min-height: 100px;
+    padding: 14px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1a1a1a;
     resize: vertical;
+    transition: all 0.2s ease;
+    background: #fafafa;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
 }
 
+textarea::placeholder {
+    color: #9ca3af;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1), 0 0 0 3px rgba(102, 126, 234, 0.05);
+}
+
+/* Button Styling */
 button {
-    background-color: #4CAF50; /* Changed to green */
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    padding: 8px 16px;
+    padding: 14px 24px;
     border: none;
-    border-radius: 4px;
+    border-radius: 12px;
     cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
 }
 
 button:hover {
-    background-color: #388E3C; /* Darker green on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
 }
 
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.button-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.button-text {
+    line-height: 1;
+}
+
+/* History Section */
 .history-section {
-    margin-top: 20px;
-    border-top: 1px solid #e0e0e0;
-    padding-top: 10px;
+    padding: 0 20px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
+h3 {
+    color: #374151;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e5e7eb;
+    letter-spacing: -0.2px;
+}
+
+/* Note History Container */
 .note-history {
-    max-height: 200px;
+    max-height: 280px;
     overflow-y: auto;
+    padding-right: 4px;
 }
 
+/* Custom Scrollbar */
+.note-history::-webkit-scrollbar {
+    width: 6px;
+}
+
+.note-history::-webkit-scrollbar-track {
+    background: #f3f4f6;
+    border-radius: 10px;
+}
+
+.note-history::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.note-history::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* History Item */
 .history-item {
-    padding: 8px;
-    border-bottom: 1px solid #f0f0f0;
-    font-size: 12px;
+    background: #fafafa;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #f0f0f0;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.history-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.history-item:hover {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transform: translateX(2px);
+}
+
+.history-item:hover::before {
+    opacity: 1;
 }
 
 .history-date {
-    font-weight: bold;
-    color: #6a1b9a;
+    font-size: 11px;
+    font-weight: 600;
+    color: #667eea;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
 }
 
 .history-content {
-    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4b5563;
     white-space: pre-wrap;
+    word-wrap: break-word;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
@@ -68,8 +225,27 @@ button:hover {
     -webkit-box-orient: vertical;
 }
 
+/* No History Message */
 .no-history {
-    color: #999;
+    color: #9ca3af;
     font-style: italic;
     text-align: center;
+    padding: 40px 20px;
+    font-size: 13px;
+}
+
+/* Smooth Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.history-item {
+    animation: fadeIn 0.3s ease;
 }
