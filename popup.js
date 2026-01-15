@@ -4,6 +4,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const noteInput = document.getElementById('noteInput');
     const saveButton = document.getElementById('saveButton');
     const noteHistory = document.getElementById('noteHistory');
+    const searchInput = document.getElementById('searchInput');
+
+    // Store the full history for filtering
+    let fullNoteHistory = [];
 
     // Load note history when popup opens
     loadNoteHistory();
@@ -61,6 +65,9 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Save updated history
             chrome.storage.local.set({noteHistory: history}, function() {
+                // Update the full history and clear search
+                fullNoteHistory = history;
+                searchInput.value = '';
                 // Update the displayed history
                 displayNoteHistory(history);
             });
@@ -73,20 +80,50 @@ document.addEventListener('DOMContentLoaded', function() {
     function loadNoteHistory() {
         chrome.storage.local.get(['noteHistory'], function(result) {
             const history = result.noteHistory || [];
+            fullNoteHistory = history;
             displayNoteHistory(history);
         });
     }
 
     /**
+     * Filters note history based on search query
+     * @param {string} query - Search query string
+     */
+    function filterNoteHistory(query) {
+        if (query.trim() === '') {
+            // Show all notes when search is empty
+            displayNoteHistory(fullNoteHistory);
+            return;
+        }
+
+        // Case-insensitive search
+        const lowerQuery = query.toLowerCase();
+        
+        // Filter notes that match either content or date
+        const filteredHistory = fullNoteHistory.filter(function(note) {
+            const contentMatch = note.content.toLowerCase().includes(lowerQuery);
+            const dateMatch = note.date.toLowerCase().includes(lowerQuery);
+            return contentMatch || dateMatch;
+        });
+
+        displayNoteHistory(filteredHistory, query);
+    }
+
+    /**
      * Displays the note history in the UI
      * @param {Array} history - Array of note history objects
+     * @param {string} searchQuery - Optional search query for showing no results message
      */
-    function displayNoteHistory(history) {
+    function displayNoteHistory(history, searchQuery) {
         // Clear current history display
         noteHistory.innerHTML = '';
         
         if (history.length === 0) {
-            noteHistory.innerHTML = '<p class="no-history">No recent notes</p>';
+            if (searchQuery) {
+                noteHistory.innerHTML = '<p class="no-results">No notes match your search</p>';
+            } else {
+                noteHistory.innerHTML = '<p class="no-history">No recent notes</p>';
+            }
             return;
         }
         
@@ -118,5 +155,10 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             saveNote();
         }
+    });
+
+    // Real-time search filtering
+    searchInput.addEventListener('input', function(e) {
+        filterNoteHistory(e.target.value);
     });
 });
