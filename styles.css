@@ -23,6 +23,22 @@ textarea {
     resize: vertical;
 }
 
+.search-input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 3px rgba(76, 175, 80, 0.3);
+}
+
 button {
     background-color: #4CAF50; /* Changed to green */
     color: white;
@@ -69,6 +85,12 @@ button:hover {
 }
 
 .no-history {
+    color: #999;
+    font-style: italic;
+    text-align: center;
+}
+
+.no-results {
     color: #999;
     font-style: italic;
     text-align: center;
