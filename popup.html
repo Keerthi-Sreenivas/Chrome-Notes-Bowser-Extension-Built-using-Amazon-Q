@@ -2,22 +2,109 @@
 <html>
 <head>
     <title>Local Notes Saver</title>
+    <!-- External stylesheet for popup UI styling -->
     <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 <body>
+    <!-- 
+    ============================================================================
+    POPUP INTERFACE STRUCTURE
+    ============================================================================
+    
+    Main Container: Holds all UI components with consistent padding
+    Layout Flow: Vertical (flexbox-like natural flow)
+    
+    Components:
+    1. Header (h2) - Extension title
+    2. Note Input Section - Text area for note entry
+    3. Save Button - Primary action trigger
+    4. History Section - Search and recent notes display
+    
+    ============================================================================
+    -->
+    
+    <!-- Main container: 300px width, provides padding and structure -->
     <div class="container">
+        
+        <!-- ================================================================
+             HEADER SECTION
+             ================================================================ -->
         <h2>Save Your Notes</h2>
-        <textarea id="noteInput" placeholder="Enter your note here..."></textarea>
+        
+        <!-- ================================================================
+             NOTE INPUT SECTION
+             ================================================================
+             
+             Textarea: 
+             - Resizable vertically (resize: vertical in CSS)
+             - Placeholder text guides user input
+             - ID used by popup.js for value retrieval
+             ================================================================ -->
+        <textarea 
+            id="noteInput" 
+            placeholder="Enter your note here...">
+        </textarea>
+        
+        <!-- ================================================================
+             SAVE ACTION BUTTON
+             ================================================================
+             
+             Triggers: saveNote() function in popup.js
+             Keyboard Alternative: Enter key (without Shift)
+             Visual Feedback: Hover state defined in CSS
+             ================================================================ -->
         <button id="saveButton">Save</button>
         
+        <!-- ================================================================
+             HISTORY SECTION
+             ================================================================
+             
+             Contains:
+             1. Section title
+             2. Search input for filtering
+             3. Scrollable history display (max 5 notes)
+             
+             Features:
+             - Real-time search filtering
+             - Chronological order (newest first)
+             - Empty state messaging
+             ================================================================ -->
         <div class="history-section">
             <h3>Recent Notes</h3>
-            <input type="text" id="searchInput" class="search-input" placeholder="Search your notes...">
+            
+            <!-- Search Input: Triggers real-time filtering on every keystroke -->
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Search your notes...">
+            
+            <!-- 
+                Note History Container:
+                - Dynamically populated by displayNoteHistory()
+                - Max height 200px with scroll (overflow-y: auto)
+                - Shows last 5 saved notes
+                
+                Default Content: "No recent notes" message
+                Will be replaced with note items when notes exist
+            -->
             <div id="noteHistory" class="note-history">
                 <p class="no-history">No recent notes</p>
             </div>
         </div>
     </div>
+    
+    <!-- 
+    ============================================================================
+    JAVASCRIPT: Core Extension Logic
+    ============================================================================
+    
+    Loaded at end of body for DOM availability
+    Contains all event handlers and business logic
+    
+    See popup.js for detailed function documentation
+    ============================================================================
+    -->
     <script src="popup.js"></script>
 </body>
 </html>

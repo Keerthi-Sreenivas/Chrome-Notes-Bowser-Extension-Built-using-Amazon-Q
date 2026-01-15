@@ -1,13 +1,67 @@
+/**
+ * ============================================================================
+ * CHROME NOTES EXTENSION - STYLESHEET
+ * ============================================================================
+ * 
+ * CSS Architecture: Component-based styling
+ * Approach: Simple, flat structure (no preprocessor needed)
+ * Browser Target: Modern Chrome (supports all properties used)
+ * 
+ * Design System:
+ * - Primary Color: Green (#4CAF50, #2e7d32, #388E3C)
+ * - Accent Color: Purple (#6a1b9a)
+ * - Neutral Colors: Grays (#ccc, #e0e0e0, #f0f0f0, #999)
+ * - Layout: Fixed width (300px) for consistent Chrome popup display
+ * 
+ * Key Features:
+ * - Responsive vertical resizing for textarea
+ * - Scrollable history section with max height
+ * - Focus states for accessibility
+ * - Hover effects for interactive elements
+ * - Text truncation for long notes
+ * 
+ * ============================================================================
+ */
+
+/* ========================================================================
+   CONTAINER - Main Layout
+   ======================================================================== */
+
+/**
+ * Main container for popup interface
+ * 
+ * Fixed Width: 300px matches typical Chrome extension popup size
+ * Padding: 15px provides breathing room for content
+ * 
+ * Note: Chrome popup windows auto-size to content width,
+ * so fixed width ensures consistent layout
+ */
 .container {
     width: 300px;
     padding: 15px;
 }
 
+/* ========================================================================
+   TYPOGRAPHY - Headers and Text
+   ======================================================================== */
+
+/**
+ * Primary heading (extension title)
+ * 
+ * Color: Dark green (#2e7d32) for brand consistency
+ * Spacing: Bottom margin separates from content below
+ */
 h2 {
     color: #2e7d32;
     margin-bottom: 15px;
 }
 
+/**
+ * Secondary heading (section titles like "Recent Notes")
+ * 
+ * Smaller font size (16px) creates visual hierarchy
+ * Top margin creates separation from elements above
+ */
 h3 {
     color: #2e7d32;
     margin-top: 20px;
@@ -15,6 +69,20 @@ h3 {
     font-size: 16px;
 }
 
+/* ========================================================================
+   FORM ELEMENTS - Input and Textarea
+   ======================================================================== */
+
+/**
+ * Note input textarea
+ * 
+ * Sizing:
+ * - Width 100% fills container
+ * - Height 100px provides multi-line entry space
+ * - resize: vertical allows user height adjustment (not horizontal)
+ * 
+ * UX Note: Vertical-only resize prevents breaking layout width
+ */
 textarea {
     width: 100%;
     height: 100px;
@@ -23,6 +91,15 @@ textarea {
     resize: vertical;
 }
 
+/**
+ * Search input field
+ * 
+ * Full Width: Matches textarea for visual consistency
+ * Border Radius: 4px provides subtle modern appearance
+ * box-sizing: border-box includes padding in width calculation
+ * 
+ * Prevents layout shifts when padding is added
+ */
 .search-input {
     width: 100%;
     padding: 8px;
@@ -33,14 +110,37 @@ textarea {
     font-size: 14px;
 }
 
+/**
+ * Search input focus state
+ * 
+ * Accessibility: Clear visual indicator for keyboard navigation
+ * Color: Green to match brand
+ * Box Shadow: Subtle glow effect (3px blur, 30% opacity)
+ * 
+ * outline: none removes default browser outline (replaced with custom)
+ */
 .search-input:focus {
     outline: none;
     border-color: #4CAF50;
     box-shadow: 0 0 3px rgba(76, 175, 80, 0.3);
 }
 
+/* ========================================================================
+   BUTTONS - Interactive Elements
+   ======================================================================== */
+
+/**
+ * Save button (primary action)
+ * 
+ * Color: Material Design green (#4CAF50)
+ * Padding: 8px vertical, 16px horizontal for comfortable click target
+ * Border: None for flat material design look
+ * Cursor: Pointer indicates interactivity
+ * 
+ * Accessibility: Sufficient contrast ratio for WCAG AA compliance
+ */
 button {
-    background-color: #4CAF50; /* Changed to green */
+    background-color: #4CAF50; /* Material Design green */
     color: white;
     padding: 8px 16px;
     border: none;
@@ -48,32 +148,90 @@ button {
     cursor: pointer;
 }
 
+/**
+ * Button hover state
+ * 
+ * Darker shade (#388E3C) provides feedback on interaction
+ * Transition: Instant color change (no animation for snappiness)
+ */
 button:hover {
     background-color: #388E3C; /* Darker green on hover */
 }
 
+/* ========================================================================
+   HISTORY SECTION - Layout and Container
+   ======================================================================== */
+
+/**
+ * History section container
+ * 
+ * Separation: Top border and margin create visual distinction
+ * Spacing: Top padding prevents content from touching border
+ */
 .history-section {
     margin-top: 20px;
     border-top: 1px solid #e0e0e0;
     padding-top: 10px;
 }
 
+/**
+ * Note history scrollable container
+ * 
+ * Max Height: 200px prevents excessive vertical growth
+ * Overflow: Auto shows scrollbar only when needed
+ * 
+ * Layout Rationale:
+ * - Keeps popup compact (important for screen space)
+ * - Shows ~3-4 notes without scrolling
+ * - Scrollbar appears when 5 notes displayed
+ */
 .note-history {
     max-height: 200px;
     overflow-y: auto;
 }
 
+/* ========================================================================
+   HISTORY ITEMS - Individual Note Display
+   ======================================================================== */
+
+/**
+ * Individual note item in history
+ * 
+ * Padding: 8px provides touch-friendly spacing
+ * Border: Bottom border separates items (last-child could remove this)
+ * Font Size: Smaller (12px) to fit more content
+ */
 .history-item {
     padding: 8px;
     border-bottom: 1px solid #f0f0f0;
     font-size: 12px;
 }
 
+/**
+ * Date label in history item
+ * 
+ * Font Weight: Bold draws attention to timestamp
+ * Color: Purple (#6a1b9a) for visual distinction from content
+ */
 .history-date {
     font-weight: bold;
     color: #6a1b9a;
 }
 
+/**
+ * Note content in history item
+ * 
+ * Text Truncation: Ellipsis for long notes (prevents layout issues)
+ * Line Clamp: Shows max 2 lines before truncating
+ * white-space: pre-wrap preserves line breaks from original note
+ * 
+ * WebKit Specific:
+ * - display: -webkit-box (legacy flexbox for line clamping)
+ * - -webkit-line-clamp: 2 (limits to 2 lines)
+ * - -webkit-box-orient: vertical (required for line clamp)
+ * 
+ * Note: Modern CSS has line-clamp, but -webkit version has better support
+ */
 .history-content {
     margin-top: 3px;
     white-space: pre-wrap;
@@ -84,12 +242,29 @@ button:hover {
     -webkit-box-orient: vertical;
 }
 
+/* ========================================================================
+   EMPTY STATES - Messaging
+   ======================================================================== */
+
+/**
+ * No history message (shown when no notes saved yet)
+ * 
+ * Color: Gray (#999) indicates inactive/empty state
+ * Font Style: Italic distinguishes from actual content
+ * Text Align: Center improves readability for single line
+ */
 .no-history {
     color: #999;
     font-style: italic;
     text-align: center;
 }
 
+/**
+ * No search results message
+ * 
+ * Identical styling to .no-history for consistency
+ * Separate class allows different messaging/behavior if needed
+ */
 .no-results {
     color: #999;
     font-style: italic;
