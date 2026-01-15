@@ -91,9 +91,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         // Add each note to the history section
-        history.forEach(function(note) {
+        history.forEach(function(note, index) {
             const historyItem = document.createElement('div');
             historyItem.className = 'history-item';
+            
+            const noteContent = document.createElement('div');
+            noteContent.className = 'note-content-wrapper';
             
             const dateElement = document.createElement('div');
             dateElement.className = 'history-date';
@@ -103,9 +106,42 @@ document.addEventListener('DOMContentLoaded', function() {
             contentElement.className = 'history-content';
             contentElement.textContent = note.content;
             
-            historyItem.appendChild(dateElement);
-            historyItem.appendChild(contentElement);
+            noteContent.appendChild(dateElement);
+            noteContent.appendChild(contentElement);
+            
+            const deleteButton = document.createElement('button');
+            deleteButton.className = 'delete-button';
+            deleteButton.textContent = '×';
+            deleteButton.title = 'Delete note';
+            deleteButton.setAttribute('data-index', index);
+            deleteButton.addEventListener('click', function() {
+                deleteNote(index);
+            });
+            
+            historyItem.appendChild(noteContent);
+            historyItem.appendChild(deleteButton);
             noteHistory.appendChild(historyItem);
+        });
+    }
+
+    /**
+     * Deletes a note from the history
+     * @param {number} index - Index of the note to delete
+     */
+    function deleteNote(index) {
+        chrome.storage.local.get(['noteHistory'], function(result) {
+            let history = result.noteHistory || [];
+            
+            // Remove the note at the specified index
+            if (index >= 0 && index < history.length) {
+                history.splice(index, 1);
+                
+                // Save updated history
+                chrome.storage.local.set({noteHistory: history}, function() {
+                    // Update the displayed history
+                    displayNoteHistory(history);
+                });
+            }
         });
     }
 
